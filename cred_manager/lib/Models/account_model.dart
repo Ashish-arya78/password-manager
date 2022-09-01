@@ -12,13 +12,13 @@ class AccountModel extends BaseModel {
 
   static String _collectionPath = 'Accounts';
 
-  String get account => attributes['Account'];
+  String get account => attributes['Account'] ?? '';
   set account(String account) => attributes['Account'] = account;
 
-  String get username => attributes['Username'];
+  String get username => attributes['Username'] ?? '';
   set username(String username) => attributes['Username'] = username;
 
-  String get password => attributes['Password'];
+  String get password => attributes['Password'] ?? '';
   set password(String password) => attributes['Password'] = password;
 
   String get clearPassword {
