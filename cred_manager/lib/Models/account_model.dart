@@ -10,7 +10,7 @@ class AccountModel extends BaseModel {
     collectionPath = 'Accounts';
   }
 
-  static String _collectionPath = 'Accounts';
+  static const String _collectionPath = 'Accounts';
 
   String get account => attributes['Account'] ?? '';
   set account(String account) => attributes['Account'] = account;
@@ -22,7 +22,7 @@ class AccountModel extends BaseModel {
   set password(String password) => attributes['Password'] = password;
 
   String get clearPassword {
-    if (password != null && password != '') {
+    if (password != '') {
       return CryptoService.sharedRef.decrypt(password);
     }
     return '';
@@ -36,7 +36,7 @@ class AccountModel extends BaseModel {
       .map<ExtraInfoModel>((item) => ExtraInfoModel(item))
       .toList();
   set extraInfo(List<ExtraInfoModel> extraInfo) =>
-      attributes['ExtraInfo'] = extraInfo ?? [];
+      attributes['ExtraInfo'] = extraInfo;
 
   void addNewInfo() {
     if (attributes['ExtraInfo'] == null) {
@@ -53,7 +53,7 @@ class AccountModel extends BaseModel {
 
   static Stream<List<AccountModel>> get accountCollectionStream {
     return BaseModel.firestoreInstance
-        .collection('$_collectionPath')
+        .collection(_collectionPath)
         .snapshots()
         .map(
           (list) => list.docs
@@ -79,7 +79,7 @@ class ExtraInfoModel {
   set value(String value) => attributes['value'] = value;
 
   String get clearValue {
-    if (value != null && value != '') {
+    if (value != '') {
       return CryptoService.sharedRef.decrypt(value);
     }
     return '';

@@ -22,7 +22,7 @@ class AuthenticationPage extends StatelessWidget {
     return Container(
       color: Get.theme.backgroundColor,
       child: SpinKitThreeBounce(
-        color: Get.theme.accentColor,
+        color: Get.theme.primaryColor,
         size: 50.0,
       ),
     );
@@ -42,7 +42,7 @@ class AuthenticationPage extends StatelessWidget {
         }
       }
     } on PlatformException catch (e) {
-      print(e);
+      Get.offNamed('/home');
     }
   }
 }

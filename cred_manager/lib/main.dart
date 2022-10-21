@@ -1,4 +1,3 @@
-import 'package:cred_manager/Models/account_model.dart';
 import 'package:cred_manager/Models/base_mode.dart';
 import 'package:cred_manager/Pages/account_list_page.dart';
 import 'package:cred_manager/Pages/authentication_page.dart';
@@ -12,11 +11,12 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp();
   BaseModel.setFirebaseFirestoreInstance(cfs.FirebaseFirestore.instance);
-  Get.changeTheme(Themes.getTheme());
-  runApp(MyApp());
+  runApp(const MyApp());
 }
 
 class MyApp extends StatelessWidget {
+  const MyApp({Key? key}) : super(key: key);
+
   // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
@@ -29,7 +29,10 @@ class MyApp extends StatelessWidget {
           enableLog: true,
           debugShowCheckedModeBanner: false,
           title: 'Cred Manager',
-          theme: Themes.getTheme(),
+          color: Themes.getDarkTheme().backgroundColor,
+          theme: Themes.getLightTheme(),
+          darkTheme: Themes.getDarkTheme(),
+          themeMode: ThemeMode.system,
           initialRoute: '/',
           getPages: _pages(),
         ));

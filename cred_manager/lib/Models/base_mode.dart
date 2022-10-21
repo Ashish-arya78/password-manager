@@ -1,4 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:flutter/foundation.dart';
 import 'package:get/get_rx/src/rx_types/rx_types.dart';
 
 class BaseModel {
@@ -14,9 +15,6 @@ class BaseModel {
     String? documentUid,
     Map? data,
   }) {
-    assert(firestoreInstance != null,
-        'ReactiveRecord firestoreInstance has not been set');
-
     _documentUid = documentUid;
     _internalData.assignAll(data ?? {});
   }
@@ -43,9 +41,6 @@ class BaseModel {
   /// saves the current state of the object to the database using a merge (no fields are lost)
   /// if not docId exists, one is created
   Future<void> save({String? uid}) async {
-    assert(collectionPath != null,
-        'ReactiveRecord _collectionPath has not been set in save');
-
     if (uid != null) _documentUid = uid;
 
     DocumentReference document;
@@ -57,7 +52,9 @@ class BaseModel {
       document = firestoreInstance.doc(documentPath);
     }
 
-    print('ReactiveRecord about to save $documentPath');
+    if (kDebugMode) {
+      print('ReactiveRecord about to save $documentPath');
+    }
     return document.set(
         Map<String, dynamic>.from(_internalData), SetOptions(merge: true));
   }
@@ -66,15 +63,12 @@ class BaseModel {
   /// if the object was created while loading from a stream (and data has been passed in) then
   /// it is not necessary to call load
   Future<bool> load() async {
-    print('ReactiveRecord about to load $documentPath');
-
     var doc = await firestoreInstance.doc(documentPath).get();
     if (doc.exists) {
       var mergedMap = {..._internalData, ...?doc.data()};
       _internalData.assignAll(mergedMap);
       return true;
     } else {
-      print('ReactiveRecord load Firebase doc $documentPath does not exist');
       return false;
     }
   }
@@ -87,8 +81,6 @@ class BaseModel {
 
   /// Deletes an individual attribute from memory and also from the database
   Future<void> deleteAttribute(String attribute) {
-    assert(attribute != null,
-        'ReactiveRecord attribute cannot be null in deleteAttribute');
     _internalData.remove(attribute);
     return firestoreInstance
         .doc(documentPath)

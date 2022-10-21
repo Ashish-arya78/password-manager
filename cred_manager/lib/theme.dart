@@ -1,56 +1,53 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class Themes {
-  static ThemeData getTheme() {
+  static ThemeData getLightTheme() {
     const disabledColor = Color(0xffD9D9D9);
-    const accentColor = Color(0xff222F5B);
+    const primaryColor = Color(0xff405ba4);
     const errorColor = Color(0xffAE0001);
-    const successColor = Color(0xff2A623D);
+    const lightTextColor = Color(0xffb9b9b9);
+    const primaryTextColor = Colors.white;
+    const backgroundColor = Colors.black;
+    const foreGroundColor = Colors.white;
 
     return ThemeData(
-      primaryColor: accentColor,
+      primaryColor: primaryColor,
       scaffoldBackgroundColor: Colors.white,
       backgroundColor: Colors.white,
-      accentColor: accentColor,
       canvasColor: Colors.white,
       errorColor: errorColor,
       chipTheme: ChipThemeData(
         backgroundColor: Colors.white,
         brightness: Brightness.light,
         disabledColor: disabledColor,
-        labelStyle: TextStyle(color: accentColor),
-        padding: EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-        secondaryLabelStyle: TextStyle(color: Colors.white),
-        secondarySelectedColor: accentColor,
-        selectedColor: accentColor,
+        labelStyle: const TextStyle(color: primaryColor),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+        secondaryLabelStyle: const TextStyle(color: Colors.white),
+        secondarySelectedColor: primaryColor,
+        selectedColor: primaryColor,
         shape: RoundedRectangleBorder(
-          side: BorderSide(color: accentColor, width: 1),
+          side: const BorderSide(color: primaryColor, width: 1),
           borderRadius: BorderRadius.circular(30),
         ),
       ),
-      iconTheme: IconThemeData(color: accentColor),
+      iconTheme: const IconThemeData(color: primaryColor),
 
       /// App
-      appBarTheme: AppBarTheme(
-          brightness: Brightness.light,
-          color: accentColor,
-          elevation: 3.0,
-          iconTheme: IconThemeData(color: Colors.white, size: 30),
-          textTheme: TextTheme(
-            headline6: GoogleFonts.roboto(
-                fontSize: 25,
-                fontWeight: FontWeight.w500,
-                letterSpacing: 0.15,
-                color: Colors.white),
-          )),
+      appBarTheme: const AppBarTheme(
+        systemOverlayStyle: SystemUiOverlayStyle.light,
+        color: primaryColor,
+        elevation: 3.0,
+        iconTheme: IconThemeData(color: Colors.white, size: 30),
+      ),
       textTheme: TextTheme(
         headline1: GoogleFonts.roboto(
-            fontSize: 40, fontWeight: FontWeight.w400, color: successColor),
+            fontSize: 40, fontWeight: FontWeight.w400, color: Colors.black),
         headline2: GoogleFonts.roboto(
-            fontSize: 35, fontWeight: FontWeight.w400, color: successColor),
+            fontSize: 35, fontWeight: FontWeight.w400, color: Colors.black),
         headline3: GoogleFonts.roboto(
-            fontSize: 22, fontWeight: FontWeight.w500, color: successColor),
+            fontSize: 22, fontWeight: FontWeight.w500, color: Colors.black),
         headline4: GoogleFonts.roboto(
             fontSize: 18, fontWeight: FontWeight.w500, color: Colors.black),
         headline5: GoogleFonts.roboto(
@@ -60,11 +57,11 @@ class Themes {
         subtitle1: GoogleFonts.roboto(
             fontSize: 14, fontWeight: FontWeight.w400, color: Colors.black),
         subtitle2: GoogleFonts.roboto(
-            fontSize: 12, fontWeight: FontWeight.w500, color: Colors.black),
+            fontSize: 12, fontWeight: FontWeight.w500, color: lightTextColor),
         bodyText1: GoogleFonts.roboto(
-            fontSize: 14, fontWeight: FontWeight.w400, color: Colors.black),
+            fontSize: 14, fontWeight: FontWeight.w400, color: lightTextColor),
         bodyText2: GoogleFonts.roboto(
-            fontSize: 12, fontWeight: FontWeight.w400, color: Colors.black),
+            fontSize: 12, fontWeight: FontWeight.w400, color: lightTextColor),
         button: GoogleFonts.roboto(fontSize: 14, fontWeight: FontWeight.w500),
         caption: GoogleFonts.roboto(fontSize: 12, fontWeight: FontWeight.w400),
         overline: GoogleFonts.roboto(
@@ -72,7 +69,7 @@ class Themes {
       ),
       buttonTheme: ButtonThemeData(
         disabledColor: disabledColor,
-        buttonColor: accentColor,
+        buttonColor: primaryColor,
         height: 44,
         minWidth: 44,
         shape: RoundedRectangleBorder(
@@ -82,12 +79,116 @@ class Themes {
             ButtonTextTheme.primary, //  <-- this auto selects the right color
       ),
       cardTheme: CardTheme(
-          margin: EdgeInsets.all(16.0),
+          margin: const EdgeInsets.all(16.0),
           elevation: 4,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(10),
           ),
-          shadowColor: accentColor),
+          shadowColor: primaryColor),
+      floatingActionButtonTheme: const FloatingActionButtonThemeData(
+        backgroundColor: primaryColor,
+        foregroundColor: primaryTextColor,
+        elevation: 1,
+        iconSize: 35,
+      ),
+    );
+  }
+
+  static ThemeData getDarkTheme() {
+    const disabledColor = Color(0xffD9D9D9);
+    const primaryColor = Colors.blueAccent; //Color(0xff80b9f3);
+    const errorColor = Color(0xffAE0001);
+    const shadowColor = Colors.grey;
+    const lightTextColor = Color(0xffb9b9b9);
+    const primaryTextColor = Colors.white;
+    const backgroundColor = Color(0xff0d1626); //Colors.black;
+    const backgroundColor2 = Color(0xff1e2850);
+    const foreGroundColor = Colors.white;
+
+    return ThemeData(
+      primaryColor: primaryColor,
+      scaffoldBackgroundColor: backgroundColor,
+      backgroundColor: backgroundColor,
+      canvasColor: backgroundColor2,
+      errorColor: errorColor,
+      focusColor: foreGroundColor,
+      brightness: Brightness.dark,
+      chipTheme: ChipThemeData(
+        backgroundColor: backgroundColor,
+        disabledColor: disabledColor,
+        labelStyle: const TextStyle(color: primaryColor),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+        secondaryLabelStyle: const TextStyle(color: foreGroundColor),
+        secondarySelectedColor: primaryColor,
+        selectedColor: primaryColor,
+        shape: RoundedRectangleBorder(
+          side: const BorderSide(color: backgroundColor, width: 1),
+          borderRadius: BorderRadius.circular(30),
+        ),
+      ),
+      iconTheme: const IconThemeData(color: primaryTextColor, size: 20),
+
+      /// App
+      appBarTheme: const AppBarTheme(
+          color: backgroundColor,
+          elevation: 0.0,
+          iconTheme: IconThemeData(color: foreGroundColor, size: 25),
+          foregroundColor: foreGroundColor),
+      textTheme: TextTheme(
+        headline1: GoogleFonts.roboto(
+            fontSize: 27, fontWeight: FontWeight.w400, color: primaryTextColor),
+        headline2: GoogleFonts.roboto(
+            fontSize: 25, fontWeight: FontWeight.w400, color: primaryTextColor),
+        headline3: GoogleFonts.roboto(
+            fontSize: 22, fontWeight: FontWeight.w500, color: primaryTextColor),
+        headline4: GoogleFonts.roboto(
+            fontSize: 18, fontWeight: FontWeight.w500, color: primaryTextColor),
+        headline5: GoogleFonts.roboto(
+            fontSize: 16, fontWeight: FontWeight.w500, color: primaryTextColor),
+        headline6: GoogleFonts.roboto(
+            fontSize: 14, fontWeight: FontWeight.w500, color: primaryTextColor),
+        subtitle1: GoogleFonts.roboto(
+            fontSize: 14, fontWeight: FontWeight.w400, color: lightTextColor),
+        subtitle2: GoogleFonts.roboto(
+            fontSize: 12, fontWeight: FontWeight.w500, color: lightTextColor),
+        bodyText1: GoogleFonts.roboto(
+            fontSize: 14, fontWeight: FontWeight.w400, color: lightTextColor),
+        bodyText2: GoogleFonts.roboto(
+            fontSize: 12, fontWeight: FontWeight.w400, color: lightTextColor),
+        button: GoogleFonts.roboto(fontSize: 14, fontWeight: FontWeight.w500),
+        caption: GoogleFonts.roboto(fontSize: 10, fontWeight: FontWeight.w400),
+        overline: GoogleFonts.roboto(
+            fontSize: 10, fontWeight: FontWeight.w400, letterSpacing: 0.5),
+      ),
+      buttonTheme: ButtonThemeData(
+        disabledColor: disabledColor,
+        buttonColor: primaryColor,
+        height: 44,
+        minWidth: 44,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(30),
+        ),
+        textTheme:
+            ButtonTextTheme.primary, //  <-- this auto selects the right color
+      ),
+      cardTheme: CardTheme(
+        color: backgroundColor,
+        margin: const EdgeInsets.all(16.0),
+        elevation: 0,
+        shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(15),
+            side: const BorderSide(
+              color: lightTextColor,
+              width: 0.5,
+            )),
+        shadowColor: shadowColor,
+      ),
+      floatingActionButtonTheme: const FloatingActionButtonThemeData(
+        backgroundColor: primaryColor,
+        foregroundColor: primaryTextColor,
+        elevation: 1,
+        iconSize: 35,
+      ),
     );
   }
 }

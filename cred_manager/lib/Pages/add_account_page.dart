@@ -1,11 +1,10 @@
 import 'package:cred_manager/Models/account_model.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:get/get.dart';
 
 class AddAccountPage extends StatefulWidget {
-  AddAccountPage(this.model);
+  const AddAccountPage(this.model, {Key? key}) : super(key: key);
   final AccountModel model;
   @override
   AddAccountState createState() => AddAccountState();
@@ -34,11 +33,11 @@ class AddAccountState extends State<AddAccountPage> {
                 child: Column(
                   children: [
                     TextFormField(
-                      key: ValueKey('accountTextField'),
+                      key: const ValueKey('accountTextField'),
                       initialValue: widget.model.account,
                       autofocus: true,
-                      decoration: InputDecoration(
-                        prefixIcon: new Icon(Icons.account_balance),
+                      decoration: const InputDecoration(
+                        prefixIcon: Icon(Icons.account_balance),
                         hintText: 'Account',
                       ),
                       keyboardType: TextInputType.url,
@@ -130,8 +129,8 @@ class AddAccountState extends State<AddAccountPage> {
   }
 
   Widget _extraInfoItem(ExtraInfoModel info, int index) {
-    var ukey = info.key ?? '';
-    ukey += info.value ?? '';
+    var ukey = info.key;
+    ukey += info.value;
     ukey += index.toString();
     return Stack(
       children: [

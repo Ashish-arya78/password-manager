@@ -9,7 +9,7 @@ class PushDeviceModel extends BaseModel {
     collectionPath = 'Tokens';
   }
 
-  static String _collectionPath = 'Tokens';
+  static const String _collectionPath = 'Tokens';
 
   String get token => attributes['FCMTOken'];
   set token(String token) => attributes['FCMTOken'] = token;

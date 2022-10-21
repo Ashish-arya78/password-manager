@@ -2,11 +2,10 @@ import 'package:cred_manager/Controllers/account_controller.dart';
 import 'package:cred_manager/Pages/add_account_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 
 class AccountDetailsPage extends StatelessWidget {
-  AccountDetailsPage(this.index);
+  AccountDetailsPage(this.index, {Key? key}) : super(key: key);
   final AccountController accountController = Get.put(AccountController());
 
   final int index;
@@ -25,19 +24,19 @@ class AccountDetailsPage extends StatelessWidget {
   List<Widget> _actionItems(BuildContext context) {
     var buttons = <Widget>[];
     buttons.add(Padding(
-      padding: EdgeInsets.only(right: 20.0),
+      padding: const EdgeInsets.only(right: 20.0),
       child: GestureDetector(
         onTap: () => {
           Get.to(() => AddAccountPage(accountController.accounts[index])),
         },
-        child: Icon(Icons.edit),
+        child: const Icon(Icons.edit),
       ),
     ));
     buttons.add(Padding(
-      padding: EdgeInsets.only(right: 20.0),
+      padding: const EdgeInsets.only(right: 20.0),
       child: GestureDetector(
         onTap: () => {_deleteAccount()},
-        child: Icon(Icons.delete),
+        child: const Icon(Icons.delete),
       ),
     ));
     return buttons;
@@ -62,7 +61,7 @@ class AccountDetailsPage extends StatelessWidget {
                   accountController.accounts[index].account,
                   style: Get.theme.textTheme.headline3,
                 ),
-                SizedBox(height: 8),
+                const SizedBox(height: 8),
                 InkWell(
                     onTap: () =>
                         {copyText(accountController.accounts[index].username)},
@@ -70,7 +69,7 @@ class AccountDetailsPage extends StatelessWidget {
                       accountController.accounts[index].username,
                       style: Get.theme.textTheme.headline4,
                     )),
-                SizedBox(height: 8),
+                const SizedBox(height: 8),
                 InkWell(
                     onTap: () => {
                           copyText(

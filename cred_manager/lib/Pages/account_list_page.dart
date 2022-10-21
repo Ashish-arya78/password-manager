@@ -2,6 +2,7 @@ import 'package:cred_manager/Models/account_model.dart';
 import 'package:cred_manager/Controllers/account_controller.dart';
 import 'package:cred_manager/Pages/account_details_page.dart';
 import 'package:cred_manager/Pages/add_account_page.dart';
+import 'package:cred_manager/Widgets/account_card_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
@@ -12,7 +13,8 @@ class AccountListPage extends StatelessWidget {
   final _scrollController = ScrollController();
   final TextEditingController _controller = TextEditingController();
   final RxString searchText = ''.obs;
-  // final FirebaseMessaging _firebaseMessaging = FirebaseMessaging();
+
+  AccountListPage({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -20,33 +22,41 @@ class AccountListPage extends StatelessWidget {
   }
 
   Widget body(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Text('Accounts'),
-        actions: _addIcon(context),
+    return Container(
+      color: Get.theme.backgroundColor,
+      padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 10),
+      child: Scaffold(
+        appBar: AppBar(
+            toolbarHeight: 40,
+            leading: Container(
+              decoration: BoxDecoration(
+                color: Get.theme.canvasColor,
+                shape: BoxShape.circle,
+              ),
+              child: const Icon(Icons.menu_open),
+            ),
+            actions: const [
+              Image(
+                image: AssetImage('images/man.png'),
+              ),
+            ]),
+        body: _circlesMembersList(context),
+        floatingActionButton: FloatingActionButton(
+          onPressed: () {
+            Get.to(() => AddAccountPage(AccountModel()));
+          },
+          child: const Icon(Icons.add),
+        ),
       ),
-      body: _circlesMembersList(context),
     );
-  }
-
-  List<Widget> _addIcon(BuildContext context) {
-    var buttons = <Widget>[];
-    buttons.add(Padding(
-      padding: EdgeInsets.only(right: 20.0),
-      child: GestureDetector(
-        onTap: () => {
-          Get.to(() => AddAccountPage(AccountModel())),
-        },
-        child: Icon(Icons.add),
-      ),
-    ));
-    return buttons;
   }
 
   Widget _circlesMembersList(BuildContext context) {
     return Column(
       children: [
+        const SizedBox(height: 10),
         searchBar(),
+        const SizedBox(height: 10),
         Expanded(
           child: Obx(() => ListView(
                 controller: _scrollController,
@@ -70,11 +80,18 @@ class AccountListPage extends StatelessWidget {
   Widget searchBar() {
     return TextField(
       controller: _controller,
-      style:
-          Get.theme.textTheme.headline5!.copyWith(color: Get.theme.accentColor),
-      decoration: new InputDecoration(
-        prefixIcon: new Icon(Icons.search),
+      scrollPadding: EdgeInsets.zero,
+      style: Get.theme.textTheme.headline5!,
+      decoration: InputDecoration(
+        prefixIcon: const Icon(Icons.search),
         hintText: "Search...",
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(30.0),
+          borderSide: BorderSide.none,
+        ),
+        contentPadding: const EdgeInsets.symmetric(horizontal: 0, vertical: 0),
+        filled: true,
+        fillColor: Get.theme.canvasColor,
       ),
       onChanged: (value) => {searchText.value = value},
     );
@@ -82,42 +99,13 @@ class AccountListPage extends StatelessWidget {
 
   Widget _memberItemWidget(AccountModel accountModel) {
     return Padding(
-      padding: const EdgeInsets.all(10.0),
+      padding: const EdgeInsets.symmetric(vertical: 10.0),
       child: InkWell(
         onTap: () => {
           Get.to(() => AccountDetailsPage(
               accountController.accounts.indexOf(accountModel)))
         },
-        child: Card(
-            margin: EdgeInsets.zero,
-            child: Padding(
-              padding: const EdgeInsets.all(10.0),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    accountModel.account,
-                    style: Get.theme.textTheme.headline3,
-                  ),
-                  SizedBox(height: 8),
-                  InkWell(
-                      onTap: () => {copyText(accountModel.username)},
-                      child: Text(
-                        accountModel.username,
-                        maxLines: 1,
-                        style: Get.theme.textTheme.headline4,
-                      )),
-                  SizedBox(height: 8),
-                  InkWell(
-                      onTap: () => {copyText(accountModel.clearPassword)},
-                      child: Text(
-                        accountModel.clearPassword,
-                        maxLines: 1,
-                        style: Get.theme.textTheme.headline5,
-                      )),
-                ],
-              ),
-            )),
+        child: AccountCardWidget(accountModel),
       ),
     );
   }

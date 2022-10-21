@@ -1,5 +1,4 @@
 import 'package:cred_manager/Models/account_model.dart';
-import 'package:cred_manager/theme.dart';
 import 'package:get/get.dart';
 
 class AccountController extends GetxController {
