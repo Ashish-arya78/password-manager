@@ -1,3 +1,4 @@
+import 'package:cred_manager/Helper/icon_helper.dart';
 import 'package:cred_manager/Models/account_model.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -18,8 +19,9 @@ class AccountCardWidget extends StatelessWidget {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Image(
-                image: AssetImage('images/coding.png'),
+              Image(
+                image: IconHelper.sharedRef
+                    .GetWebsiteIcon(accountModel.account, ""),
                 width: 45,
                 height: 45,
               ),

@@ -12,6 +12,7 @@ void main() async {
   await Firebase.initializeApp();
   BaseModel.setFirebaseFirestoreInstance(cfs.FirebaseFirestore.instance);
   runApp(const MyApp());
+  Get.changeThemeMode(ThemeMode.dark);
 }
 
 class MyApp extends StatelessWidget {
@@ -32,7 +33,7 @@ class MyApp extends StatelessWidget {
           color: Themes.getDarkTheme().backgroundColor,
           theme: Themes.getLightTheme(),
           darkTheme: Themes.getDarkTheme(),
-          themeMode: ThemeMode.system,
+          themeMode: ThemeMode.dark,
           initialRoute: '/',
           getPages: _pages(),
         ));
