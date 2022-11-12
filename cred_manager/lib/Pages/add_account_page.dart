@@ -1,4 +1,5 @@
 import 'package:cred_manager/Models/account_model.dart';
+import 'package:cred_manager/Widgets/custom_text_edit_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:get/get.dart';
@@ -32,6 +33,9 @@ class AddAccountState extends State<AddAccountPage> {
               Card(
                 child: Column(
                   children: [
+                    CustomTextEditWidget(
+                        'UserName', widget.model.username, false, true),
+                    SizedBox(height: 10),
                     TextFormField(
                       key: const ValueKey('accountTextField'),
                       initialValue: widget.model.account,
@@ -209,7 +213,7 @@ class AddAccountState extends State<AddAccountPage> {
     try {
       Get.dialog(
           SpinKitThreeBounce(
-            color: Get.theme.accentColor,
+            color: Get.theme.primaryColor,
             size: 50.0,
           ),
           barrierDismissible: false);
