@@ -96,13 +96,13 @@ class Themes {
 
   static ThemeData getDarkTheme() {
     const disabledColor = Color(0xffD9D9D9);
-    const primaryColor = Colors.blueAccent;
+    const primaryColor = Color.fromARGB(255, 41, 151, 204);
     const errorColor = Color(0xffAE0001);
     const shadowColor = Colors.grey;
     const lightTextColor = Color(0xffb9b9b9);
     const primaryTextColor = Colors.white;
-    const backgroundColor2 = Color(0xff0d1626);
-    const backgroundColor = Color.fromARGB(255, 10, 29, 50);
+    const backgroundColor2 = Color.fromARGB(255, 15, 42, 80);
+    const backgroundColor = Color.fromARGB(255, 3, 22, 35);
     const foreGroundColor = Colors.white;
 
     return ThemeData(
@@ -148,13 +148,13 @@ class Themes {
         headline6: GoogleFonts.roboto(
             fontSize: 14, fontWeight: FontWeight.w500, color: primaryTextColor),
         subtitle1: GoogleFonts.roboto(
-            fontSize: 14, fontWeight: FontWeight.w400, color: lightTextColor),
+            fontSize: 14, fontWeight: FontWeight.w400, color: primaryTextColor),
         subtitle2: GoogleFonts.roboto(
-            fontSize: 12, fontWeight: FontWeight.w500, color: lightTextColor),
+            fontSize: 12, fontWeight: FontWeight.w500, color: primaryTextColor),
         bodyText1: GoogleFonts.roboto(
-            fontSize: 14, fontWeight: FontWeight.w400, color: lightTextColor),
+            fontSize: 14, fontWeight: FontWeight.w400, color: primaryTextColor),
         bodyText2: GoogleFonts.roboto(
-            fontSize: 12, fontWeight: FontWeight.w400, color: lightTextColor),
+            fontSize: 12, fontWeight: FontWeight.w400, color: primaryTextColor),
         button: GoogleFonts.roboto(fontSize: 14, fontWeight: FontWeight.w500),
         caption: GoogleFonts.roboto(fontSize: 10, fontWeight: FontWeight.w400),
         overline: GoogleFonts.roboto(

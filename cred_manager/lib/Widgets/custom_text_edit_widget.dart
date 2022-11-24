@@ -60,7 +60,7 @@ class CustomEditTextState extends State<CustomTextEditWidget> {
           widget.fieldName,
           maxLines: 1,
           softWrap: true,
-          style: Get.theme.textTheme.subtitle2,
+          style: Get.theme.textTheme.subtitle1,
         ),
         widget.hideDelete
             ? Container()
@@ -92,9 +92,9 @@ class CustomEditTextState extends State<CustomTextEditWidget> {
             initialValue: widget.fieldValue,
             enabled: widget.isEditable,
             obscureText: widget.isVisible,
-            autofocus: true,
             enableSuggestions: false,
             autocorrect: false,
+            style: Get.theme.textTheme.subtitle1,
             decoration: const InputDecoration.collapsed(
               hintText: 'Value',
             ),
