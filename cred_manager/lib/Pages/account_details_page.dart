@@ -1,5 +1,7 @@
 import 'package:cred_manager/Controllers/account_controller.dart';
+import 'package:cred_manager/Models/account_model.dart';
 import 'package:cred_manager/Pages/add_account_page.dart';
+import 'package:cred_manager/Widgets/custom_text_edit_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
@@ -49,55 +51,50 @@ class AccountDetailsPage extends StatelessWidget {
 
   Widget _body() {
     if (accountController.accounts.length > index) {
+      var i = 0;
+      var model = accountController.accounts[index];
       return ListView(
         children: <Widget>[
-          Card(
-              child: Padding(
-            padding: const EdgeInsets.all(10.0),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  accountController.accounts[index].account,
-                  style: Get.theme.textTheme.headline3,
-                ),
-                const SizedBox(height: 8),
-                InkWell(
-                    onTap: () =>
-                        {copyText(accountController.accounts[index].username)},
-                    child: Text(
-                      accountController.accounts[index].username,
-                      style: Get.theme.textTheme.headline4,
-                    )),
-                const SizedBox(height: 8),
-                InkWell(
-                    onTap: () => {
-                          copyText(
-                              accountController.accounts[index].clearPassword)
-                        },
-                    child: Text(
-                      accountController.accounts[index].clearPassword,
-                      style: Get.theme.textTheme.headline5,
-                    )),
-              ],
-            ),
-          )),
-          for (var item in accountController.accounts[index].extraInfo)
-            Card(
-              child: InkWell(
-                  onTap: () => {copyText(item.clearValue)},
-                  child: Padding(
-                    padding: const EdgeInsets.all(10.0),
-                    child: Text(
-                      '${item.key} : ${item.clearValue}',
-                      style: Get.theme.textTheme.headline4,
-                    ),
-                  )),
-            ),
+          CustomTextEditWidget(
+            fieldKey: const ValueKey('usernameTextField'),
+            fieldName: 'UserName',
+            fieldValue: model.username,
+            isEditable: false,
+            isSecure: false,
+            hideDelete: true,
+            onChanged: (val) {},
+          ),
+          CustomTextEditWidget(
+            fieldKey: const ValueKey('passwordTextFormField'),
+            fieldName: 'Password',
+            fieldValue: model.clearPassword,
+            isEditable: false,
+            isSecure: true,
+            hideDelete: true,
+            onChanged: (val) {},
+          ),
+          for (var item in model.extraInfo) _extraInfoItem(item, i++),
         ],
       );
     }
     return Container();
+  }
+
+  Widget _extraInfoItem(ExtraInfoModel info, int index) {
+    var ukey = info.key;
+    ukey += info.value;
+    ukey += index.toString();
+    return CustomTextEditWidget(
+      fieldKey: ValueKey(ukey),
+      fieldName: info.key,
+      fieldValue: info.clearValue,
+      isEditable: false,
+      isSecure: true,
+      hideDelete: true,
+      onChanged: (val) {
+        info.value = val;
+      },
+    );
   }
 
   void copyText(String text) {

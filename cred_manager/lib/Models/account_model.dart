@@ -15,6 +15,9 @@ class AccountModel extends BaseModel {
   String get account => attributes['Account'] ?? '';
   set account(String account) => attributes['Account'] = account;
 
+  String get category => attributes['Category'] ?? '';
+  set category(String category) => attributes['Category'] = category;
+
   String get username => attributes['Username'] ?? '';
   set username(String username) => attributes['Username'] = username;
 

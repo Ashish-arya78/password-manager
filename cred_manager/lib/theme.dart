@@ -96,13 +96,13 @@ class Themes {
 
   static ThemeData getDarkTheme() {
     const disabledColor = Color(0xffD9D9D9);
-    const primaryColor = Colors.blueAccent; //Color(0xff80b9f3);
+    const primaryColor = Colors.blueAccent;
     const errorColor = Color(0xffAE0001);
     const shadowColor = Colors.grey;
     const lightTextColor = Color(0xffb9b9b9);
     const primaryTextColor = Colors.white;
-    const backgroundColor = Color(0xff0d1626); //Colors.black;
-    const backgroundColor2 = Color(0xff1e2850);
+    const backgroundColor2 = Color(0xff0d1626);
+    const backgroundColor = Color.fromARGB(255, 10, 29, 50);
     const foreGroundColor = Colors.white;
 
     return ThemeData(

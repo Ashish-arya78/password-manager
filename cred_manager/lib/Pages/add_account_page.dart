@@ -33,13 +33,10 @@ class AddAccountState extends State<AddAccountPage> {
               Card(
                 child: Column(
                   children: [
-                    CustomTextEditWidget(
-                        'UserName', widget.model.username, false, true),
                     SizedBox(height: 10),
                     TextFormField(
                       key: const ValueKey('accountTextField'),
                       initialValue: widget.model.account,
-                      autofocus: true,
                       decoration: const InputDecoration(
                         prefixIcon: Icon(Icons.account_balance),
                         hintText: 'Account',
@@ -58,9 +55,28 @@ class AddAccountState extends State<AddAccountPage> {
                     ),
                     SizedBox(height: 10.0),
                     TextFormField(
+                      key: const ValueKey('categoryTextField'),
+                      initialValue: widget.model.category,
+                      decoration: const InputDecoration(
+                        prefixIcon: Icon(Icons.category),
+                        hintText: 'Category',
+                      ),
+                      keyboardType: TextInputType.url,
+                      validator: (val) {
+                        if (val != null) return null;
+                        return 'Please enter category';
+                      },
+                      onChanged: (val) {
+                        widget.model.category = val;
+                      },
+                      onFieldSubmitted: (_) =>
+                          FocusScope.of(Get.context!).nextFocus(),
+                      textInputAction: TextInputAction.next,
+                    ),
+                    SizedBox(height: 10.0),
+                    TextFormField(
                       key: ValueKey('usernameTextField'),
                       initialValue: widget.model.username,
-                      autofocus: true,
                       decoration: InputDecoration(
                         prefixIcon: new Icon(Icons.account_circle),
                         hintText: 'Username',
@@ -146,7 +162,6 @@ class AddAccountState extends State<AddAccountPage> {
               children: [
                 TextFormField(
                   initialValue: info.key,
-                  autofocus: true,
                   decoration: InputDecoration(
                     prefixIcon: new Icon(Icons.vpn_key),
                     hintText: 'Key',
@@ -169,7 +184,6 @@ class AddAccountState extends State<AddAccountPage> {
                       BorderRadius.vertical(bottom: Radius.circular(10)),
                   child: TextFormField(
                     initialValue: info.clearValue,
-                    autofocus: true,
                     decoration: InputDecoration(
                       prefixIcon: new Icon(Icons.web_asset),
                       hintText: 'Value',

@@ -6,15 +6,24 @@ import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 
 class CustomTextEditWidget extends StatefulWidget {
+  Key fieldKey;
   String fieldName;
   String fieldValue;
   bool isEditable;
   bool isSecure;
   bool isVisible = false;
+  bool hideDelete;
+  ValueChanged<String> onChanged;
 
   CustomTextEditWidget(
-      this.fieldName, this.fieldValue, this.isEditable, this.isSecure,
-      {Key? key})
+      {required this.fieldName,
+      required this.fieldValue,
+      required this.isEditable,
+      required this.hideDelete,
+      required this.onChanged,
+      required this.isSecure,
+      required this.fieldKey,
+      Key? key})
       : super(key: key) {
     isVisible = isSecure;
   }
@@ -53,14 +62,16 @@ class CustomEditTextState extends State<CustomTextEditWidget> {
           softWrap: true,
           style: Get.theme.textTheme.subtitle2,
         ),
-        InkWell(
-          onTap: () => {},
-          child: Icon(
-            Icons.delete,
-            color: Get.theme.errorColor,
-            size: 15,
-          ),
-        )
+        widget.hideDelete
+            ? Container()
+            : InkWell(
+                onTap: () => {},
+                child: Icon(
+                  Icons.delete,
+                  color: Get.theme.errorColor,
+                  size: 15,
+                ),
+              )
       ],
     );
   }
@@ -69,7 +80,7 @@ class CustomEditTextState extends State<CustomTextEditWidget> {
     return Container(
       padding: const EdgeInsets.all(10.0),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(30),
+        borderRadius: BorderRadius.circular(10),
         color: Get.theme.canvasColor,
       ),
       child: Row(
@@ -77,6 +88,7 @@ class CustomEditTextState extends State<CustomTextEditWidget> {
         children: [
           Expanded(
               child: TextFormField(
+            key: ValueKey(widget.fieldName),
             initialValue: widget.fieldValue,
             enabled: widget.isEditable,
             obscureText: widget.isVisible,
@@ -91,41 +103,32 @@ class CustomEditTextState extends State<CustomTextEditWidget> {
               return 'Please enter value';
             },
             onChanged: (val) {
-              widget.fieldValue = val;
+              widget.onChanged(val);
             },
             onFieldSubmitted: (_) => FocusScope.of(Get.context!).nextFocus(),
             textInputAction: TextInputAction.next,
           )),
           const SizedBox(width: 5),
           InkWell(
-              onTap: () => {copyText(widget.fieldValue)},
-              child: Container(
-                decoration: BoxDecoration(
-                  color: Get.theme.canvasColor,
-                  shape: BoxShape.circle,
-                ),
-                padding: const EdgeInsets.all(8.0),
-                child: const Icon(Icons.copy),
-              )),
+            onTap: () => {copyText(widget.fieldValue)},
+            child: const Icon(
+              Icons.copy,
+              size: 22,
+            ),
+          ),
           const SizedBox(width: 5),
           widget.isSecure
               ? InkWell(
                   onTap: () => {
-                        setState(() {
-                          widget.isVisible = !widget.isVisible;
-                        })
-                      },
-                  child: Container(
-                    decoration: BoxDecoration(
-                      color: Get.theme.canvasColor,
-                      shape: BoxShape.circle,
-                    ),
-                    padding: const EdgeInsets.all(8.0),
-                    child: const Icon(
-                      Icons.password,
-                      size: 20,
-                    ),
-                  ))
+                    setState(() {
+                      widget.isVisible = !widget.isVisible;
+                    })
+                  },
+                  child: const Icon(
+                    Icons.password,
+                    size: 17,
+                  ),
+                )
               : Container(),
         ],
       ),
