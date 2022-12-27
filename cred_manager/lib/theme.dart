@@ -126,13 +126,13 @@ class Themes {
           borderRadius: BorderRadius.circular(30),
         ),
       ),
-      iconTheme: const IconThemeData(color: primaryTextColor, size: 20),
+      iconTheme: const IconThemeData(color: primaryColor, size: 20),
 
       /// App
       appBarTheme: const AppBarTheme(
           color: backgroundColor,
           elevation: 0.0,
-          iconTheme: IconThemeData(color: foreGroundColor, size: 25),
+          iconTheme: IconThemeData(color: primaryColor, size: 25),
           foregroundColor: foreGroundColor),
       textTheme: TextTheme(
         headline1: GoogleFonts.roboto(
@@ -171,6 +171,24 @@ class Themes {
         textTheme:
             ButtonTextTheme.primary, //  <-- this auto selects the right color
       ),
+      textButtonTheme: TextButtonThemeData(
+        style: TextButton.styleFrom(primary: primaryTextColor),
+      ),
+      elevatedButtonTheme: ElevatedButtonThemeData(
+          style: ElevatedButton.styleFrom(
+              primary: primaryColor,
+              textStyle: GoogleFonts.roboto(
+                  fontSize: 18,
+                  fontWeight: FontWeight.w500,
+                  color: primaryTextColor))),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+          style: OutlinedButton.styleFrom(
+              primary: primaryColor,
+              side: const BorderSide(width: 1, color: primaryColor),
+              textStyle: GoogleFonts.roboto(
+                  fontSize: 18,
+                  fontWeight: FontWeight.w500,
+                  color: primaryTextColor))),
       cardTheme: CardTheme(
         color: backgroundColor,
         margin: const EdgeInsets.all(16.0),

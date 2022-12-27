@@ -45,7 +45,7 @@ class CustomEditTextState extends State<CustomTextEditWidget> {
       child: Column(
         children: [
           headerRow(),
-          const SizedBox(height: 5),
+          const SizedBox(height: 10),
           editTextField(),
         ],
       ),
@@ -60,7 +60,7 @@ class CustomEditTextState extends State<CustomTextEditWidget> {
           widget.fieldName,
           maxLines: 1,
           softWrap: true,
-          style: Get.theme.textTheme.subtitle1,
+          style: Get.theme.textTheme.headline5,
         ),
         widget.hideDelete
             ? Container()
@@ -83,6 +83,7 @@ class CustomEditTextState extends State<CustomTextEditWidget> {
         borderRadius: BorderRadius.circular(10),
         color: Get.theme.canvasColor,
       ),
+      height: 50,
       child: Row(
         mainAxisAlignment: MainAxisAlignment.start,
         children: [
@@ -94,7 +95,7 @@ class CustomEditTextState extends State<CustomTextEditWidget> {
             obscureText: widget.isVisible,
             enableSuggestions: false,
             autocorrect: false,
-            style: Get.theme.textTheme.subtitle1,
+            style: Get.theme.textTheme.headline4,
             decoration: const InputDecoration.collapsed(
               hintText: 'Value',
             ),
@@ -109,27 +110,33 @@ class CustomEditTextState extends State<CustomTextEditWidget> {
             textInputAction: TextInputAction.next,
           )),
           const SizedBox(width: 5),
-          InkWell(
-            onTap: () => {copyText(widget.fieldValue)},
-            child: const Icon(
-              Icons.copy,
-              size: 22,
-            ),
-          ),
-          const SizedBox(width: 5),
           widget.isSecure
-              ? InkWell(
-                  onTap: () => {
+              ? IconButton(
+                  splashRadius: 10,
+                  iconSize: 25,
+                  padding: EdgeInsets.zero,
+                  constraints:
+                      const BoxConstraints(maxWidth: 20, maxHeight: 20),
+                  onPressed: () => {
                     setState(() {
                       widget.isVisible = !widget.isVisible;
                     })
                   },
-                  child: const Icon(
-                    Icons.password,
-                    size: 17,
-                  ),
+                  icon: Icon(widget.isVisible
+                      ? CupertinoIcons.eye
+                      : CupertinoIcons.eye_slash),
                 )
               : Container(),
+          const SizedBox(width: 10),
+          IconButton(
+            splashRadius: 10,
+            iconSize: 25,
+            padding: EdgeInsets.zero,
+            constraints: const BoxConstraints(maxWidth: 20, maxHeight: 20),
+            onPressed: () => {copyText(widget.fieldValue)},
+            icon: const Icon(Icons.copy),
+          ),
+          const SizedBox(width: 5),
         ],
       ),
     );

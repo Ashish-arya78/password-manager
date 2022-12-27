@@ -20,7 +20,7 @@ class AccountCardWidget extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Image(
-                image: IconHelper.sharedRef.GetWebsiteIcon(
+                image: IconHelper.sharedRef.getWebsiteIcon(
                   accountModel.account,
                   accountModel.category,
                 ),

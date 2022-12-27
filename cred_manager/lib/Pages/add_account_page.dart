@@ -1,5 +1,6 @@
 import 'package:cred_manager/Models/account_model.dart';
-import 'package:cred_manager/Widgets/custom_text_edit_widget.dart';
+import 'package:cred_manager/Widgets/custom_button_widget.dart';
+import 'package:cred_manager/Widgets/custom_outlined_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:get/get.dart';
@@ -17,7 +18,7 @@ class AddAccountState extends State<AddAccountPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('Add Account'),
+        title: const Text('Add Account'),
       ),
       body: _form(),
     );
@@ -28,121 +29,133 @@ class AddAccountState extends State<AddAccountPage> {
     return Obx(
       () => Form(
           key: _formKey,
-          child: ListView(
-            children: <Widget>[
-              Card(
-                child: Column(
+          child: Column(
+            children: [
+              Expanded(
+                child: ListView(
+                  children: <Widget>[
+                    Card(
+                      child: Column(
+                        children: [
+                          const SizedBox(height: 10),
+                          TextFormField(
+                            key: const ValueKey('accountTextField'),
+                            initialValue: widget.model.account,
+                            decoration: const InputDecoration(
+                              prefixIcon: Icon(Icons.account_balance),
+                              hintText: 'Account',
+                            ),
+                            keyboardType: TextInputType.url,
+                            validator: (val) {
+                              if (val != null) return null;
+                              return 'Please enter account';
+                            },
+                            onChanged: (val) {
+                              widget.model.account = val;
+                            },
+                            onFieldSubmitted: (_) =>
+                                FocusScope.of(Get.context!).nextFocus(),
+                            textInputAction: TextInputAction.next,
+                          ),
+                          const SizedBox(height: 10.0),
+                          TextFormField(
+                            key: const ValueKey('categoryTextField'),
+                            initialValue: widget.model.category,
+                            decoration: const InputDecoration(
+                              prefixIcon: Icon(Icons.category),
+                              hintText: 'Category',
+                            ),
+                            keyboardType: TextInputType.url,
+                            validator: (val) {
+                              if (val != null) return null;
+                              return 'Please enter category';
+                            },
+                            onChanged: (val) {
+                              widget.model.category = val;
+                            },
+                            onFieldSubmitted: (_) =>
+                                FocusScope.of(Get.context!).nextFocus(),
+                            textInputAction: TextInputAction.next,
+                          ),
+                          const SizedBox(height: 10.0),
+                          TextFormField(
+                            key: const ValueKey('usernameTextField'),
+                            initialValue: widget.model.username,
+                            decoration: const InputDecoration(
+                              prefixIcon: Icon(Icons.account_circle),
+                              hintText: 'Username',
+                            ),
+                            keyboardType: TextInputType.emailAddress,
+                            validator: (val) {
+                              if (val != null) return null;
+                              return 'Please enter username';
+                            },
+                            onChanged: (val) {
+                              widget.model.username = val;
+                            },
+                            onFieldSubmitted: (_) =>
+                                FocusScope.of(Get.context!).nextFocus(),
+                            textInputAction: TextInputAction.next,
+                          ),
+                          const SizedBox(height: 10.0),
+                          ClipRRect(
+                            borderRadius: BorderRadius.vertical(
+                                bottom: Radius.circular(10)),
+                            child: TextFormField(
+                              key: ValueKey('passwordTextFormField'),
+                              initialValue: widget.model.clearPassword,
+                              decoration: InputDecoration(
+                                hintText: 'Password',
+                                prefixIcon: new Icon(Icons.lock_rounded),
+                              ),
+                              validator: (val) {
+                                if (val != null) return null;
+                                return 'Please enter your password';
+                              },
+                              onChanged: (val) {
+                                widget.model.clearPassword = val;
+                              },
+                              onFieldSubmitted: (_) =>
+                                  FocusScope.of(Get.context!).nextFocus(),
+                              textInputAction: TextInputAction.next,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    for (var item in widget.model.extraInfo)
+                      _extraInfoItem(item, index++),
+                  ],
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 20.0),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: [
-                    SizedBox(height: 10),
-                    TextFormField(
-                      key: const ValueKey('accountTextField'),
-                      initialValue: widget.model.account,
-                      decoration: const InputDecoration(
-                        prefixIcon: Icon(Icons.account_balance),
-                        hintText: 'Account',
-                      ),
-                      keyboardType: TextInputType.url,
-                      validator: (val) {
-                        if (val != null) return null;
-                        return 'Please enter account';
-                      },
-                      onChanged: (val) {
-                        widget.model.account = val;
-                      },
-                      onFieldSubmitted: (_) =>
-                          FocusScope.of(Get.context!).nextFocus(),
-                      textInputAction: TextInputAction.next,
-                    ),
-                    SizedBox(height: 10.0),
-                    TextFormField(
-                      key: const ValueKey('categoryTextField'),
-                      initialValue: widget.model.category,
-                      decoration: const InputDecoration(
-                        prefixIcon: Icon(Icons.category),
-                        hintText: 'Category',
-                      ),
-                      keyboardType: TextInputType.url,
-                      validator: (val) {
-                        if (val != null) return null;
-                        return 'Please enter category';
-                      },
-                      onChanged: (val) {
-                        widget.model.category = val;
-                      },
-                      onFieldSubmitted: (_) =>
-                          FocusScope.of(Get.context!).nextFocus(),
-                      textInputAction: TextInputAction.next,
-                    ),
-                    SizedBox(height: 10.0),
-                    TextFormField(
-                      key: ValueKey('usernameTextField'),
-                      initialValue: widget.model.username,
-                      decoration: InputDecoration(
-                        prefixIcon: new Icon(Icons.account_circle),
-                        hintText: 'Username',
-                      ),
-                      keyboardType: TextInputType.emailAddress,
-                      validator: (val) {
-                        if (val != null) return null;
-                        return 'Please enter username';
-                      },
-                      onChanged: (val) {
-                        widget.model.username = val;
-                      },
-                      onFieldSubmitted: (_) =>
-                          FocusScope.of(Get.context!).nextFocus(),
-                      textInputAction: TextInputAction.next,
-                    ),
-                    SizedBox(height: 10.0),
-                    ClipRRect(
-                      borderRadius:
-                          BorderRadius.vertical(bottom: Radius.circular(10)),
-                      child: TextFormField(
-                        key: ValueKey('passwordTextFormField'),
-                        initialValue: widget.model.clearPassword,
-                        decoration: InputDecoration(
-                          hintText: 'Password',
-                          prefixIcon: new Icon(Icons.lock_rounded),
-                        ),
-                        validator: (val) {
-                          if (val != null) return null;
-                          return 'Please enter your password';
+                    Expanded(
+                      child: CustomOutLinedButtonWidget(
+                        'Add Info',
+                        onClicked: () {
+                          setState(() {
+                            widget.model.addNewInfo();
+                          });
                         },
-                        onChanged: (val) {
-                          widget.model.clearPassword = val;
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: CustomButtonWidget(
+                        'Save',
+                        onClicked: () {
+                          saveAccount();
                         },
-                        onFieldSubmitted: (_) =>
-                            FocusScope.of(Get.context!).nextFocus(),
-                        textInputAction: TextInputAction.next,
                       ),
                     ),
                   ],
                 ),
               ),
-              for (var item in widget.model.extraInfo)
-                _extraInfoItem(item, index++),
-              Padding(
-                padding: const EdgeInsets.all(16.0),
-                child: TextButton(
-                  key: ValueKey('saveRaisedButton'),
-                  child: Text('Add Info'),
-                  onPressed: () {
-                    setState(() {
-                      widget.model.addNewInfo();
-                    });
-                  },
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsets.all(16.0),
-                child: TextButton(
-                  key: ValueKey('saveRaisedButton'),
-                  child: Text('Save Account'),
-                  onPressed: () {
-                    saveAccount();
-                  },
-                ),
-              ),
+              const SizedBox(height: 20),
             ],
           )),
     );
@@ -162,8 +175,8 @@ class AddAccountState extends State<AddAccountPage> {
               children: [
                 TextFormField(
                   initialValue: info.key,
-                  decoration: InputDecoration(
-                    prefixIcon: new Icon(Icons.vpn_key),
+                  decoration: const InputDecoration(
+                    prefixIcon: Icon(Icons.vpn_key),
                     hintText: 'Key',
                   ),
                   keyboardType: TextInputType.url,
@@ -178,14 +191,14 @@ class AddAccountState extends State<AddAccountPage> {
                       FocusScope.of(Get.context!).nextFocus(),
                   textInputAction: TextInputAction.next,
                 ),
-                SizedBox(height: 10.0),
+                const SizedBox(height: 10.0),
                 ClipRRect(
                   borderRadius:
-                      BorderRadius.vertical(bottom: Radius.circular(10)),
+                      const BorderRadius.vertical(bottom: Radius.circular(10)),
                   child: TextFormField(
                     initialValue: info.clearValue,
-                    decoration: InputDecoration(
-                      prefixIcon: new Icon(Icons.web_asset),
+                    decoration: const InputDecoration(
+                      prefixIcon: Icon(Icons.web_asset),
                       hintText: 'Value',
                     ),
                     validator: (val) {

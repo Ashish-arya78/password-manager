@@ -86,13 +86,12 @@ class IconHelper {
     "Education": "education.png",
   };
 
-  AssetImage GetWebsiteIcon(String website, String category) {
-    print(website + " - ");
+  AssetImage getWebsiteIcon(String website, String category) {
     if (webLogos.containsKey(website)) {
       return AssetImage("images/logos/${webLogos[website]!}");
     } else if (categoryLogos.containsKey(category)) {
       return AssetImage("images/logos/${categoryLogos[category]!}");
     }
-    return AssetImage("images/logos/world-wide-web.png");
+    return const AssetImage("images/logos/world-wide-web.png");
   }
 }
