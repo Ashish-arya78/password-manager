@@ -1,5 +1,3 @@
-import 'package:cred_manager/Helper/icon_helper.dart';
-import 'package:cred_manager/Models/account_model.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -60,7 +58,7 @@ class CustomEditTextState extends State<CustomTextEditWidget> {
           widget.fieldName,
           maxLines: 1,
           softWrap: true,
-          style: Get.theme.textTheme.headline5,
+          style: Get.theme.textTheme.headlineSmall,
         ),
         widget.hideDelete
             ? Container()
@@ -68,7 +66,7 @@ class CustomEditTextState extends State<CustomTextEditWidget> {
                 onTap: () => {},
                 child: Icon(
                   Icons.delete,
-                  color: Get.theme.errorColor,
+                  color: Colors.red,
                   size: 15,
                 ),
               )
@@ -95,7 +93,7 @@ class CustomEditTextState extends State<CustomTextEditWidget> {
             obscureText: widget.isVisible,
             enableSuggestions: false,
             autocorrect: false,
-            style: Get.theme.textTheme.headline4,
+            style: Get.theme.textTheme.headlineSmall,
             decoration: const InputDecoration.collapsed(
               hintText: 'Value',
             ),

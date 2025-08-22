@@ -1,44 +1,26 @@
 {
   "project_info": {
-    "project_number": "537488475357",
-    "project_id": "credentialmanager-fe89d",
-    "storage_bucket": "credentialmanager-fe89d.appspot.com"
+    "project_number": "295599790926",
+    "project_id": "passwordmanager-6ece4",
+    "storage_bucket": "passwordmanager-6ece4.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:537488475357:android:041d82d269a6153a57c734",
+        "mobilesdk_app_id": "1:295599790926:android:5bf3e82981b44ea9fc5c1f",
         "android_client_info": {
           "package_name": "com.kingsoftech.credmanager"
         }
       },
-      "oauth_client": [
-        {
-          "client_id": "537488475357-gdtt0gkshakmen68i7ovqk89j0sqadrh.apps.googleusercontent.com",
-          "client_type": 1,
-          "android_info": {
-            "package_name": "com.kingsoftech.credmanager",
-            "certificate_hash": "015b6a696a48383c94552b0c37f37315ce7c7df9"
-          }
-        },
-        {
-          "client_id": "537488475357-sbdthcgo3d58dqa231rs70almimbpl7u.apps.googleusercontent.com",
-          "client_type": 3
-        }
-      ],
+      "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyCXrYoaEG_T2zmuQ6SpsGca4gMqYBLaH80"
+          "current_key": "AIzaSyCewtRaiYSKMef1uAGExu461jbGzkCQJQU"
         }
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": [
-            {
-              "client_id": "537488475357-sbdthcgo3d58dqa231rs70almimbpl7u.apps.googleusercontent.com",
-              "client_type": 3
-            }
-          ]
+          "other_platform_oauth_client": []
         }
       }
     }

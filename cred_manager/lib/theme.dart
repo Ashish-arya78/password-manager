@@ -15,9 +15,7 @@ class Themes {
     return ThemeData(
       primaryColor: primaryColor,
       scaffoldBackgroundColor: Colors.white,
-      backgroundColor: Colors.white,
       canvasColor: Colors.white,
-      errorColor: errorColor,
       chipTheme: ChipThemeData(
         backgroundColor: Colors.white,
         brightness: Brightness.light,
@@ -42,29 +40,31 @@ class Themes {
         iconTheme: IconThemeData(color: Colors.white, size: 30),
       ),
       textTheme: TextTheme(
-        headline1: GoogleFonts.roboto(
+        displayLarge: GoogleFonts.roboto(
             fontSize: 40, fontWeight: FontWeight.w400, color: Colors.black),
-        headline2: GoogleFonts.roboto(
+        displayMedium: GoogleFonts.roboto(
             fontSize: 35, fontWeight: FontWeight.w400, color: Colors.black),
-        headline3: GoogleFonts.roboto(
+        displaySmall: GoogleFonts.roboto(
             fontSize: 22, fontWeight: FontWeight.w500, color: Colors.black),
-        headline4: GoogleFonts.roboto(
+        headlineMedium: GoogleFonts.roboto(
             fontSize: 18, fontWeight: FontWeight.w500, color: Colors.black),
-        headline5: GoogleFonts.roboto(
+        headlineSmall: GoogleFonts.roboto(
             fontSize: 16, fontWeight: FontWeight.w500, color: Colors.black),
-        headline6: GoogleFonts.roboto(
+        titleLarge: GoogleFonts.roboto(
             fontSize: 14, fontWeight: FontWeight.w500, color: Colors.black),
-        subtitle1: GoogleFonts.roboto(
+        titleMedium: GoogleFonts.roboto(
             fontSize: 14, fontWeight: FontWeight.w400, color: Colors.black),
-        subtitle2: GoogleFonts.roboto(
+        titleSmall: GoogleFonts.roboto(
             fontSize: 12, fontWeight: FontWeight.w500, color: lightTextColor),
-        bodyText1: GoogleFonts.roboto(
+        bodyLarge: GoogleFonts.roboto(
             fontSize: 14, fontWeight: FontWeight.w400, color: lightTextColor),
-        bodyText2: GoogleFonts.roboto(
+        bodyMedium: GoogleFonts.roboto(
             fontSize: 12, fontWeight: FontWeight.w400, color: lightTextColor),
-        button: GoogleFonts.roboto(fontSize: 14, fontWeight: FontWeight.w500),
-        caption: GoogleFonts.roboto(fontSize: 12, fontWeight: FontWeight.w400),
-        overline: GoogleFonts.roboto(
+        labelLarge:
+            GoogleFonts.roboto(fontSize: 14, fontWeight: FontWeight.w500),
+        bodySmall:
+            GoogleFonts.roboto(fontSize: 12, fontWeight: FontWeight.w400),
+        labelSmall: GoogleFonts.roboto(
             fontSize: 10, fontWeight: FontWeight.w400, letterSpacing: 0.5),
       ),
       buttonTheme: ButtonThemeData(
@@ -108,9 +108,7 @@ class Themes {
     return ThemeData(
       primaryColor: primaryColor,
       scaffoldBackgroundColor: backgroundColor,
-      backgroundColor: backgroundColor,
       canvasColor: backgroundColor2,
-      errorColor: errorColor,
       focusColor: foreGroundColor,
       brightness: Brightness.dark,
       chipTheme: ChipThemeData(
@@ -135,29 +133,31 @@ class Themes {
           iconTheme: IconThemeData(color: primaryColor, size: 25),
           foregroundColor: foreGroundColor),
       textTheme: TextTheme(
-        headline1: GoogleFonts.roboto(
+        displayLarge: GoogleFonts.roboto(
             fontSize: 27, fontWeight: FontWeight.w400, color: primaryTextColor),
-        headline2: GoogleFonts.roboto(
+        displayMedium: GoogleFonts.roboto(
             fontSize: 25, fontWeight: FontWeight.w400, color: primaryTextColor),
-        headline3: GoogleFonts.roboto(
+        displaySmall: GoogleFonts.roboto(
             fontSize: 22, fontWeight: FontWeight.w500, color: primaryTextColor),
-        headline4: GoogleFonts.roboto(
+        headlineMedium: GoogleFonts.roboto(
             fontSize: 18, fontWeight: FontWeight.w500, color: primaryTextColor),
-        headline5: GoogleFonts.roboto(
+        headlineSmall: GoogleFonts.roboto(
             fontSize: 16, fontWeight: FontWeight.w500, color: primaryTextColor),
-        headline6: GoogleFonts.roboto(
+        titleLarge: GoogleFonts.roboto(
             fontSize: 14, fontWeight: FontWeight.w500, color: primaryTextColor),
-        subtitle1: GoogleFonts.roboto(
+        titleMedium: GoogleFonts.roboto(
             fontSize: 14, fontWeight: FontWeight.w400, color: primaryTextColor),
-        subtitle2: GoogleFonts.roboto(
+        titleSmall: GoogleFonts.roboto(
             fontSize: 12, fontWeight: FontWeight.w500, color: primaryTextColor),
-        bodyText1: GoogleFonts.roboto(
+        bodyLarge: GoogleFonts.roboto(
             fontSize: 14, fontWeight: FontWeight.w400, color: primaryTextColor),
-        bodyText2: GoogleFonts.roboto(
+        bodyMedium: GoogleFonts.roboto(
             fontSize: 12, fontWeight: FontWeight.w400, color: primaryTextColor),
-        button: GoogleFonts.roboto(fontSize: 14, fontWeight: FontWeight.w500),
-        caption: GoogleFonts.roboto(fontSize: 10, fontWeight: FontWeight.w400),
-        overline: GoogleFonts.roboto(
+        labelLarge:
+            GoogleFonts.roboto(fontSize: 14, fontWeight: FontWeight.w500),
+        bodySmall:
+            GoogleFonts.roboto(fontSize: 10, fontWeight: FontWeight.w400),
+        labelSmall: GoogleFonts.roboto(
             fontSize: 10, fontWeight: FontWeight.w400, letterSpacing: 0.5),
       ),
       buttonTheme: ButtonThemeData(
@@ -172,18 +172,18 @@ class Themes {
             ButtonTextTheme.primary, //  <-- this auto selects the right color
       ),
       textButtonTheme: TextButtonThemeData(
-        style: TextButton.styleFrom(primary: primaryTextColor),
+        style: TextButton.styleFrom(foregroundColor: primaryTextColor),
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
           style: ElevatedButton.styleFrom(
-              primary: primaryColor,
+              backgroundColor: primaryColor,
               textStyle: GoogleFonts.roboto(
                   fontSize: 18,
                   fontWeight: FontWeight.w500,
                   color: primaryTextColor))),
       outlinedButtonTheme: OutlinedButtonThemeData(
           style: OutlinedButton.styleFrom(
-              primary: primaryColor,
+              foregroundColor: primaryColor,
               side: const BorderSide(width: 1, color: primaryColor),
               textStyle: GoogleFonts.roboto(
                   fontSize: 18,

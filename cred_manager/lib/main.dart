@@ -1,6 +1,8 @@
 import 'package:cred_manager/Models/base_mode.dart';
 import 'package:cred_manager/Pages/account_list_page.dart';
 import 'package:cred_manager/Pages/authentication_page.dart';
+import 'package:cred_manager/Pages/set_key_page.dart';
+import 'package:cred_manager/firebase_options.dart';
 import 'package:cred_manager/theme.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
@@ -9,7 +11,10 @@ import 'package:get/get.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp();
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
+
   BaseModel.setFirebaseFirestoreInstance(cfs.FirebaseFirestore.instance);
   runApp(const MyApp());
   Get.changeThemeMode(ThemeMode.dark);
@@ -30,7 +35,7 @@ class MyApp extends StatelessWidget {
           enableLog: true,
           debugShowCheckedModeBanner: false,
           title: 'Cred Manager',
-          color: Themes.getDarkTheme().backgroundColor,
+          color: Themes.getDarkTheme().colorScheme.background,
           theme: Themes.getLightTheme(),
           darkTheme: Themes.getDarkTheme(),
           themeMode: ThemeMode.dark,
@@ -55,6 +60,10 @@ class MyApp extends StatelessWidget {
       GetPage(
         name: '/',
         page: () => AuthenticationPage(),
+      ),
+      GetPage(
+        name: '/setkey',
+        page: () => SetKeyPage(),
       ),
     ];
   }

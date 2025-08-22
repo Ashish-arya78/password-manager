@@ -222,7 +222,7 @@ class AddAccountState extends State<AddAccountPage> {
           child: IconButton(
             icon: Icon(
               Icons.remove_circle,
-              color: Get.theme.errorColor,
+              color: Colors.red,
               size: 30,
             ),
             onPressed: () {

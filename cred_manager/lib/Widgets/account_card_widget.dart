@@ -1,6 +1,5 @@
 import 'package:cred_manager/Helper/icon_helper.dart';
 import 'package:cred_manager/Models/account_model.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
@@ -34,14 +33,14 @@ class AccountCardWidget extends StatelessWidget {
                   children: [
                     Text(
                       accountModel.account,
-                      style: Get.theme.textTheme.headline5,
+                      style: Get.theme.textTheme.headlineSmall,
                     ),
                     const SizedBox(height: 8),
                     Text(
                       accountModel.username,
                       maxLines: 1,
                       softWrap: true,
-                      style: Get.theme.textTheme.subtitle1,
+                      style: Get.theme.textTheme.headlineSmall,
                     ),
                     const SizedBox(height: 8),
                   ],

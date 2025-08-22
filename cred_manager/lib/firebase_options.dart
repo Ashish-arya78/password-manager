@@ -44,42 +44,38 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'AIzaSyAV0WwbgwBK_20Tth7VoZtyGTEUXdtdnrQ',
-    appId: '1:537488475357:web:f56ae328f5876ff157c734',
-    messagingSenderId: '537488475357',
-    projectId: 'credentialmanager-fe89d',
-    authDomain: 'credentialmanager-fe89d.firebaseapp.com',
-    storageBucket: 'credentialmanager-fe89d.appspot.com',
-    measurementId: 'G-Q6TZSGCNVV',
+    apiKey: 'AIzaSyCjTQ1XeD2GHaD6cIhTG143u2TSkDwr1Ig',
+    appId: '1:295599790926:web:0f89ecda351215c7fc5c1f',
+    messagingSenderId: '295599790926',
+    projectId: 'passwordmanager-6ece4',
+    authDomain: 'passwordmanager-6ece4.firebaseapp.com',
+    storageBucket: 'passwordmanager-6ece4.firebasestorage.app',
+    measurementId: 'G-R2YM95QFC3',
   );
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyCXrYoaEG_T2zmuQ6SpsGca4gMqYBLaH80',
-    appId: '1:537488475357:android:041d82d269a6153a57c734',
-    messagingSenderId: '537488475357',
-    projectId: 'credentialmanager-fe89d',
-    storageBucket: 'credentialmanager-fe89d.appspot.com',
+    apiKey: 'AIzaSyCewtRaiYSKMef1uAGExu461jbGzkCQJQU',
+    appId: '1:295599790926:android:5bf3e82981b44ea9fc5c1f',
+    messagingSenderId: '295599790926',
+    projectId: 'passwordmanager-6ece4',
+    storageBucket: 'passwordmanager-6ece4.firebasestorage.app',
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyDBlnOs8NZYnp3DwskQw5QHZ-BJh4XDDw8',
-    appId: '1:537488475357:ios:bea13c5d9552653557c734',
-    messagingSenderId: '537488475357',
-    projectId: 'credentialmanager-fe89d',
-    storageBucket: 'credentialmanager-fe89d.appspot.com',
-    androidClientId: '537488475357-gdtt0gkshakmen68i7ovqk89j0sqadrh.apps.googleusercontent.com',
-    iosClientId: '537488475357-8q7fd8kpfvhh2tei2oa48f2li3blpvuv.apps.googleusercontent.com',
+    apiKey: 'AIzaSyDobnrvGS0mlwYzu11RDMEj6ajSaNYXatE',
+    appId: '1:295599790926:ios:abea755e93814910fc5c1f',
+    messagingSenderId: '295599790926',
+    projectId: 'passwordmanager-6ece4',
+    storageBucket: 'passwordmanager-6ece4.firebasestorage.app',
     iosBundleId: 'com.example.credManager',
   );
 
   static const FirebaseOptions macos = FirebaseOptions(
-    apiKey: 'AIzaSyDBlnOs8NZYnp3DwskQw5QHZ-BJh4XDDw8',
-    appId: '1:537488475357:ios:bea13c5d9552653557c734',
-    messagingSenderId: '537488475357',
-    projectId: 'credentialmanager-fe89d',
-    storageBucket: 'credentialmanager-fe89d.appspot.com',
-    androidClientId: '537488475357-gdtt0gkshakmen68i7ovqk89j0sqadrh.apps.googleusercontent.com',
-    iosClientId: '537488475357-8q7fd8kpfvhh2tei2oa48f2li3blpvuv.apps.googleusercontent.com',
+    apiKey: 'AIzaSyDobnrvGS0mlwYzu11RDMEj6ajSaNYXatE',
+    appId: '1:295599790926:ios:abea755e93814910fc5c1f',
+    messagingSenderId: '295599790926',
+    projectId: 'passwordmanager-6ece4',
+    storageBucket: 'passwordmanager-6ece4.firebasestorage.app',
     iosBundleId: 'com.example.credManager',
   );
 }

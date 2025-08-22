@@ -23,7 +23,7 @@ class AccountListPage extends StatelessWidget {
 
   Widget body(BuildContext context) {
     return Container(
-      color: Get.theme.backgroundColor,
+      color: Get.theme.scaffoldBackgroundColor,
       padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 10),
       child: Scaffold(
         appBar: AppBar(
@@ -81,7 +81,7 @@ class AccountListPage extends StatelessWidget {
     return TextField(
       controller: _controller,
       scrollPadding: EdgeInsets.zero,
-      style: Get.theme.textTheme.headline5!,
+      style: Get.theme.textTheme.headlineSmall!,
       decoration: InputDecoration(
         prefixIcon: const Icon(Icons.search),
         hintText: "Search...",
